@@ -1,5 +1,3 @@
-
-# How to install PocketSphinx on a RPi
 ###### by [tyler]
 ## Download the latest version of sphinxbase and pocketsphinx
 You can find the downloads here: http://cmusphinx.sourceforge.net/wiki/download.
