@@ -32,14 +32,14 @@ Jasper是一个开源的，旨在发展“常开（always-on）”的语音控�
 
 接着使用指令重新加载ALSA，使ALSA配置文件的改动生效：
 
-    $ sudoalsa force-reload
+    $ sudo alsa force-reload
 
 然后通过alsa-utils工具，测试alsa的配置与录音放音工作情况。
 （参照alsa-utils工具的使用：http://blog.chinaunix.net/uid-26588712-id-3054726.html）
 
 使用arecord指令测试录音工作情况
 
-    $ arecord -twav -f S16_LE -c 2 -d 10 -r 24000 temp.wav
+    $ arecord -t wav -f S16_LE -c 2 -d 10 -r 24000 temp.wav
 
 * -t 录音文件的类型,这里录音文件类型为wav；
 * -f 文件格式,格式为S16_LE；
@@ -62,7 +62,7 @@ Jasper是一个开源的，旨在发展“常开（always-on）”的语音控�
 保存，按下Ctrl+O 。退出，按下Ctrl+X 。
 同样，使用nano编辑器打开 ~/.bashrc 或 ~/.bash_profile文件，即
 
-    $ nano~/.bashrc                     
+    $ nano ~/.bashrc                     
 或
 
     $ nano ~/.bash_profile
@@ -80,12 +80,12 @@ Jasper是一个开源的，旨在发展“常开（always-on）”的语音控�
 
 克隆Jasper的源代码：
 
-    $ gitclone https://github.com/jasperproject/jasper-client.git jasper
+    $ git clone https://github.com/jasperproject/jasper-client.git jasper
 
 下载Jasper所需的多种Python库文件：
 
-    $ sudo pipinstall --upgrade setuptools
-    sudo pipinstall -r jasper/client/requirements.txt
+    $ sudo pip install --upgrade setuptools
+    sudo pip install -r jasper/client/requirements.txt
 
 使jasper.py可执行
 
@@ -116,12 +116,12 @@ Jasper是一个开源的，旨在发展“常开（always-on）”的语音控�
         cd ~/sphinxbase-0.8/            //转到解压出来的sphinxbase-0.8文件夹
         ./configure                     //配置
         make                            //编译
-        sudo makeinstall                //安装
+        sudo make install               //安装
 
 ##### 安装pocketsphinx——用C语言编写的轻量级识别库。
 
-        $ exportLD_LIBRARY_PATH=/usr/local/lib  
-        $ exportPKG_CONFIG_PATH=/usr/local/lib/pkgconfig //首先要把Sphinxbase的库的路径放进环境变量中
+        $ export LD_LIBRARY_PATH=/usr/local/lib  
+        $ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig //首先要把Sphinxbase的库的路径放进环境变量中
 
 环境变量的设置只对当前的终端窗口有效，新建一个新的终端或者重启系统之后，需要重新设置 PKG_CONFIG_PATH。所以我们可以通过编辑系统的链接文件/etc/ld.so.conf去使其长期有效，如下：
 
@@ -136,11 +136,11 @@ Jasper是一个开源的，旨在发展“常开（always-on）”的语音控�
 
 使其生效。
 然后开始编译安装：
-    $ tar -xzfpocketsphinx-0.7.tar.gz  //解压
-    $ cdpocketsphinx-0.7       //转到解压出来的pocketsphinx-0.7文件夹
-    $ ./configure              //配置
-    $ make                     //编译
-    $ sudomake install         //安装
+    $ tar -xzf pocketsphinx-0.7.tar.gz  //解压
+    $ cd pocketsphinx-0.7       //转到解压出来的pocketsphinx-0.7文件夹
+    $ ./configure               //配置
+    $ make                      //编译
+    $ sudo make install         //安装
 
 默认安装在/usr/local/bin下。
 测试下安装结果：
@@ -155,7 +155,7 @@ Jasper是一个开源的，旨在发展“常开（always-on）”的语音控�
     cd ~/cmuclmtk-0.7             //转到解压出来的cmuclmtk-0.7文件夹
     ./configure                   //配置
     make                          //编译
-    sudomake install              //安装
+    sudo make install             //安装
 
 默认安装在/usr/local/bin下
 
@@ -167,7 +167,7 @@ sphinxtrain包含了用来训练声学模型的Perl和Python脚本，还有一�
     apt-get install python
 
 然后安装sphinxtrain
-    tar -xzfsphinxtrain-1.0.7.tar.gz
+    tar -xzf sphinxtrain-1.0.7.tar.gz
     cd sphinxtrain-1.0.7
     ./configure
     make
@@ -176,24 +176,24 @@ sphinxtrain包含了用来训练声学模型的Perl和Python脚本，还有一�
 ##### 获得语言模型和声学模型
 语言模型和声学模型的来源有以下三个方面（这里我们主要说中文的模型）：
 
-- 源代码自带模型：
+###### 源代码自带模型：
 
 pocketsphinx-0.7/model/hmm/zh/tdt_sc_8k目录下是中文的声学模型；
 pocketsphinx-0.7/model/lm/zh_CN目录下是中文的语言模型。
 这些模型已经被安装（拷贝）到了/usr/local/share/pocketsphinx/model目录下：
 （hmm表示隐马尔可夫声学模型，lm表示language model语言模型）
 
-- 通过网络下载：
+###### 通过网络下载：
 
 CMU sphinx的官网提供了各种语言的声学模型和语言模型的下载，具体见：
     http://sourceforge.net/projects/cmusphinx/files/Acoustic%20and%20Language%20Models/
 其中的中文语言的模型：
 
--- 中文声学模型：zh_broadcastnews_16k_ptm256_8000.tar.bz2
--- 中文语言模型：zh_broadcastnews_64000_utf8.DMP
--- 中文字典文件：zh_broadcastnews_utf8.dic
+- 中文声学模型：zh_broadcastnews_16k_ptm256_8000.tar.bz2
+- 中文语言模型：zh_broadcastnews_64000_utf8.DMP
+- 中文字典文件：zh_broadcastnews_utf8.dic
 
-- 自行训练得到：由于每个人的说话发音，音色，所使用词汇范围等的不同，现有的语言模型和声学模型可能无法满足每一个人的需求，这时自行训练可以建立适合自己的语音库。
+###### 自行训练得到：由于每个人的说话发音，音色，所使用词汇范围等的不同，现有的语言模型和声学模型可能无法满足每一个人的需求，这时自行训练可以建立适合自己的语音库。
 
 ##### 使用语言模型和声学模型
 运行 pocketsphinx进行语音识别需要指定三个文件：声学模型、语言模型和字典文件。我们以通过网络下载得到的这三个文件为例子说明如何使用它们进行语音识别。
@@ -204,14 +204,14 @@ CMU sphinx的官网提供了各种语言的声学模型和语言模型的下载�
 
 先把以上三个文件放在同一个目录下，再把声学模型解压：
 
-    tar -xjfzh_broadcastnews_16k_ptm256_8000.tar.bz2
+    tar -xjf zh_broadcastnews_16k_ptm256_8000.tar.bz2
 
 然后执行：
 
-    pocketsphinx_continuous-hmm zh_broadcastnews_ptm256_8000/ -lm zh_broadcastnews_64000_utf8.DMP -
+    pocketsphinx_continuous -hmm zh_broadcastnews_ptm256_8000/ -lm zh_broadcastnews_64000_utf8.DMP -
  dictzh_broadcastnews_utf8.dic
 
--hmm选项指定声学模型 –lm选项指定语言模型 –dict选项指定字典文件；分别指定我们网上下载回来的这三个文件。
+-hmm选项指定声学模型，–lm选项指定语言模型，–dict选项指定字典文件；分别指定我们网上下载回来的这三个文件。
 
 pocketsphinx会分析你传入的文件取得模型和识别的参数，然后显示出来，最后显示标志它开始工作。此时对着麦克风讲话，说话的内容结束后会在屏幕上以文字形式显示其识别结果。
 
@@ -242,7 +242,7 @@ pocketsphinx会分析你传入的文件取得模型和识别的参数，然后�
 
     $ tar -xvfmitlm-0.4.1.tar.gz     //解压
     $ cd ~/mitlm-0.4.1/              //转到解压出来的mitlm-0.4.1文件夹
-    $ sudo./configure                //配置
+    $ sudo ./configure               //配置
     $ sudo make install              //安装
 
 ##### 下载安装m2m-aligner
@@ -276,7 +276,7 @@ pocketsphinx会分析你传入的文件取得模型和识别的参数，然后�
 
 然后，为了方便我们将g014b2b文件夹改名为“phonetisaurus”
 
-    mv~/g014b2b ~/phonetisaurus
+    mv ~/g014b2b ~/phonetisaurus
 
 ### 安装TTS引擎
 
@@ -295,18 +295,18 @@ pocketsphinx会分析你传入的文件取得模型和识别的参数，然后�
 
 #### eSpeak TTS engine
 
-        $ sudoapt-get update              //获得最近的软件包的列表
-        $ sudoapt-get install espeak      //自动安装eSpeak引擎
+        $ sudo apt-get update              //获得最近的软件包的列表
+        $ sudo apt-get install espeak      //自动安装eSpeak引擎
 
 #### Festival TTS engine
 
-        $ sudoapt-get update                      //获得最近的软件包的列表
-        $ sudoapt-get install festival festvox-don//自动安装Festival引擎
+        $ sudo apt-get update                      //获得最近的软件包的列表
+        $ sudo apt-get install festival festvox-don//自动安装Festival引擎
 
 #### Flite TTS engine
 
-        $ sudoapt-get update             //获得最近的软件包的列表
-        $ sudoapt-get install flite      //自动安装Flite引擎
+        $ sudo apt-get update             //获得最近的软件包的列表
+        $ sudo apt-get install flite      //自动安装Flite引擎
 
 ## Jasper的配置
 
@@ -342,7 +342,7 @@ pocketsphinx会分析你传入的文件取得模型和识别的参数，然后�
 
 用nano工具修改profile.yml配置文件，
 
-    nano~/.jasper/profile.yml
+    nano ~/.jasper/profile.yml
 
 然后将如下内容加入其中，将TTS引擎设置为eSpeak：
 
