@@ -7,11 +7,6 @@ Jasper是一个开源的，旨在发展“常开（always-on）”的语音控�
 - 硬件：树莓派、PC（通过PC连接Pro进行操作，也可以在Pro上连接鼠标、键盘、显示屏进行操作）、麦克风、耳机或音响。
 - 软件：Raspbian系统。
 
-目录：
-- [Japser的安装](#Japser的安装)
-- [Jasper的配置](#Japser的配置)
-- [Jasper的使用](#Japser的使用)
-
 ## Jasper的安装
 
 安装Jasper分成四部分:安装前的准备工作，安装Jasper本体软件，安装STT引擎，安装TTS引擎。
