@@ -266,7 +266,7 @@ pocketsphinx会分析你传入的文件取得模型和识别的参数，然后�
     sudo cp ~/m2m-aligner-1.2/m2m-aligner /usr/local/bin/m2m-aligner
     sudo cp ~/is2013-conversion/bin/phonetisaurus-g2p /usr/local/bin/phonetisaurus-g2p
 
-#####建造Phonetisaurus FST 模型
+##### 建造Phonetisaurus FST 模型
 
 下载g014b2b.tgz:http://pan.baidu.com/s/1pKsyCgr
 
@@ -278,7 +278,7 @@ pocketsphinx会分析你传入的文件取得模型和识别的参数，然后�
 
     mv ~/g014b2b ~/phonetisaurus
 
-#####构建词典和语言模型
+##### 构建词典和语言模型
 
 可访问以下网站构建词典和语言模型：http://www.speech.cs.cmu.edu/tools/lmtool-new.html
 
