@@ -278,6 +278,10 @@ pocketsphinx会分析你传入的文件取得模型和识别的参数，然后�
 
     mv ~/g014b2b ~/phonetisaurus
 
+#####构建词典和语言模型
+
+可访问以下网站构建词典和语言模型：http://www.speech.cs.cmu.edu/tools/lmtool-new.html
+
 ### 安装TTS引擎
 
 可以提供选择的TTS引擎有：
