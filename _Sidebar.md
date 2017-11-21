@@ -1,5 +1,5 @@
-###### [Home](https://github.com/jjwang/laibot/wiki)
-###### 树莓派配置
+# [Home](https://github.com/jjwang/laibot/wiki)
+# 树莓派配置
 - [如何在树莓派上安装 PocketSphinx](https://github.com/jjwang/laibot/wiki/%E5%A6%82%E4%BD%95%E5%9C%A8%E6%A0%91%E8%8E%93%E6%B4%BE%E4%B8%8A%E5%AE%89%E8%A3%85-PocketSphinx)
 - [树莓派声卡问题大全](https://github.com/jjwang/laibot/wiki/%E6%A0%91%E8%8E%93%E6%B4%BE%E5%A3%B0%E5%8D%A1%E9%97%AE%E9%A2%98%E5%A4%A7%E5%85%A8)
 - [树莓派语音合成引擎大全](https://github.com/jjwang/laibot/wiki/%E6%A0%91%E8%8E%93%E6%B4%BE%E8%AF%AD%E9%9F%B3%E5%90%88%E6%88%90%E5%BC%95%E6%93%8E%E5%A4%A7%E5%85%A8)
